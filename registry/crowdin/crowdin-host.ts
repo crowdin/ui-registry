@@ -40,7 +40,6 @@ export function applyCrowdinCssVariables() {
         document.documentElement.style.setProperty(name, value)
       }
     }
-    // A variable the host no longer sends must not keep its old value
     for (const name of appliedHostVariables) {
       if (!nextHostVariables.has(name)) {
         document.documentElement.style.removeProperty(name)
@@ -96,14 +95,10 @@ function startHostWiring() {
   probe(PROBE_LIMIT)
 }
 
-// The host theme mode, or undefined until the host answers (and always
-// outside the Crowdin iframe).
 export function getCrowdinThemeMode(): CrowdinThemeMode | undefined {
   return currentThemeMode
 }
 
-// Calls the listener on every host theme mode change and keeps the host
-// palette applied. Returns a function that removes the listener.
 export function subscribeCrowdinTheme(listener: CrowdinThemeListener) {
   themeListeners.add(listener)
   startHostWiring()
