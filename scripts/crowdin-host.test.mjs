@@ -137,6 +137,22 @@ test("outside the Crowdin iframe the bridge stops probing and never fires", asyn
   assert.deepEqual(modes, []);
 });
 
+test("a subscriber that comes after the bridge gave up probes again", async () => {
+  mock.timers.enable({ apis: ["setTimeout"] });
+  const host = fakeHost({ theme: "dark" });
+  delete globalThis.window.AP;
+  const bridge = await loadBridge();
+  const early = [];
+  const late = [];
+
+  bridge.subscribeCrowdinTheme((mode) => early.push(mode));
+  for (let probe = 0; probe < 40; probe++) mock.timers.tick(250);
+  globalThis.window.AP = host.AP;
+  bridge.subscribeCrowdinTheme((mode) => late.push(mode));
+  assert.deepEqual(early, ["dark"]);
+  assert.deepEqual(late, ["dark"]);
+});
+
 test("without a window, a subscription does nothing", async () => {
   const bridge = await loadBridge();
 

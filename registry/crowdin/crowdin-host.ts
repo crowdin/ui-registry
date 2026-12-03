@@ -90,6 +90,8 @@ function startHostWiring() {
       wire(ap)
     } else if (attemptsLeft > 0) {
       setTimeout(() => probe(attemptsLeft - 1), PROBE_INTERVAL_MS)
+    } else {
+      hostWiringStarted = false
     }
   }
   probe(PROBE_LIMIT)
