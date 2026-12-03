@@ -40,6 +40,8 @@ CSS variables never cross the iframe boundary, so `@crowdin/app-theme` also inst
 const mode = useCrowdinTheme() // "light" | "dark" - toggle your .dark class off this
 ```
 
+Every `useCrowdinTheme()` on the page reads one store, so an app with more than one React root shows one theme. Code outside React can use `onCrowdinTheme(callback)` from `lib/crowdin-host.ts`.
+
 The app must load the Crowdin iframe SDK (`https://cdn.crowdin.com/apps/dist/iframe.js`) for the bridge to find the `AP` global; an async script tag is fine - the bridge probes for `AP` for ~10 seconds after mount before concluding it runs outside the iframe.
 
 ## Updating components
