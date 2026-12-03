@@ -26,16 +26,27 @@ function host(): CrowdinHost | undefined {
   return (window as Window & { AP?: CrowdinHost }).AP
 }
 
+let appliedHostVariables = new Set<string>()
+
 export function applyCrowdinCssVariables() {
   host()?.getCssVariables?.((variables) => {
+    const nextHostVariables = new Set<string>()
     for (const [name, value] of Object.entries(variables)) {
       // The --color-* passthrough mirrors the apps SDK on purpose: it lets
       // the host pin Tailwind-level tokens directly, at the cost of such a
       // host value overriding a local @theme name if the two ever collide.
       if (name.startsWith("--crowdin-") || name.startsWith("--color-")) {
+        nextHostVariables.add(name)
         document.documentElement.style.setProperty(name, value)
       }
     }
+    // A variable the host no longer sends must not keep its old value
+    for (const name of appliedHostVariables) {
+      if (!nextHostVariables.has(name)) {
+        document.documentElement.style.removeProperty(name)
+      }
+    }
+    appliedHostVariables = nextHostVariables
   })
 }
 
@@ -44,19 +55,30 @@ export function applyCrowdinCssVariables() {
 const PROBE_INTERVAL_MS = 250
 const PROBE_LIMIT = 40
 
-// Reports the host theme mode (now and on every host theme change) and
-// keeps the host palette applied. Outside the Crowdin iframe it never
-// fires. Returns a cancel function that stops probing and mutes callbacks.
-export function onCrowdinTheme(onMode: (mode: CrowdinThemeMode) => void) {
-  let cancelled = false
-  let probeTimer: ReturnType<typeof setTimeout> | undefined
+// One theme store for the whole page, not one subscription per consumer. A
+// page can mount several React roots, and a state per consumer let them
+// disagree and asked the host once per consumer.
+type CrowdinThemeListener = (mode: CrowdinThemeMode) => void
+
+const themeListeners = new Set<CrowdinThemeListener>()
+let currentThemeMode: CrowdinThemeMode | undefined
+let hostWiringStarted = false
+
+function setThemeMode(mode: CrowdinThemeMode) {
+  if (mode === currentThemeMode) return
+  currentThemeMode = mode
+  themeListeners.forEach((listener) => listener(mode))
+}
+
+// Never torn down: AP offers no way to unsubscribe, and the host palette
+// should stay applied for as long as the page lives.
+function startHostWiring() {
+  if (hostWiringStarted || typeof window === "undefined") return
+  hostWiringStarted = true
 
   const wire = (ap: CrowdinHost) => {
     const sync = () => {
-      if (cancelled) return
-      ap.getTheme?.((theme) => {
-        if (!cancelled) onMode(theme === "dark" ? "dark" : "light")
-      })
+      ap.getTheme?.((theme) => setThemeMode(theme === "dark" ? "dark" : "light"))
       applyCrowdinCssVariables()
     }
     sync()
@@ -64,18 +86,40 @@ export function onCrowdinTheme(onMode: (mode: CrowdinThemeMode) => void) {
   }
 
   const probe = (attemptsLeft: number) => {
-    if (cancelled) return
     const ap = host()
     if (ap?.getTheme) {
       wire(ap)
     } else if (attemptsLeft > 0) {
-      probeTimer = setTimeout(() => probe(attemptsLeft - 1), PROBE_INTERVAL_MS)
+      setTimeout(() => probe(attemptsLeft - 1), PROBE_INTERVAL_MS)
     }
   }
-  if (typeof window !== "undefined") probe(PROBE_LIMIT)
+  probe(PROBE_LIMIT)
+}
+
+// The host theme mode, or undefined until the host answers (and always
+// outside the Crowdin iframe).
+export function getCrowdinThemeMode(): CrowdinThemeMode | undefined {
+  return currentThemeMode
+}
+
+// Calls the listener on every host theme mode change and keeps the host
+// palette applied. Returns a function that removes the listener.
+export function subscribeCrowdinTheme(listener: CrowdinThemeListener) {
+  themeListeners.add(listener)
+  startHostWiring()
 
   return () => {
-    cancelled = true
-    if (probeTimer !== undefined) clearTimeout(probeTimer)
+    themeListeners.delete(listener)
   }
+}
+
+// Reports the host theme mode (now and on every host theme change) and
+// keeps the host palette applied. Outside the Crowdin iframe it never
+// fires. Returns a cancel function that mutes the callback.
+export function onCrowdinTheme(onMode: (mode: CrowdinThemeMode) => void) {
+  const knownMode = currentThemeMode
+  const cancel = subscribeCrowdinTheme(onMode)
+  if (knownMode) onMode(knownMode)
+
+  return cancel
 }
