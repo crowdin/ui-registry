@@ -123,6 +123,21 @@
           "fill": "var(--popover)",
           "border-right": "1px solid var(--border)",
           "border-bottom": "1px solid var(--border)"
+        },
+        "[data-slot=\"checkbox\"][data-state=\"indeterminate\"]": {
+          "border-color": "var(--primary)",
+          "background-color": "var(--primary)",
+          "color": "var(--primary-foreground)"
+        },
+        "[data-slot=\"checkbox-indicator\"][data-state=\"indeterminate\"] > svg": {
+          "display": "none"
+        },
+        "[data-slot=\"checkbox-indicator\"][data-state=\"indeterminate\"]::before": {
+          "content": "\"\"",
+          "width": "0.5rem",
+          "height": "0.125rem",
+          "border-radius": "1px",
+          "background-color": "currentColor"
         }
       }
     },
