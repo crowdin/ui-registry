@@ -4,6 +4,7 @@
       "name": "accordion",
       "type": "registry:ui",
       "dependencies": [
+        "cn",
         "radix-ui"
       ],
       "registryDependencies": [
@@ -19,6 +20,9 @@
     {
       "name": "alert",
       "type": "registry:ui",
+      "dependencies": [
+        "cn"
+      ],
       "registryDependencies": [
         "@crowdin/theme"
       ],
@@ -33,6 +37,7 @@
       "name": "alert-dialog",
       "type": "registry:ui",
       "dependencies": [
+        "cn",
         "radix-ui"
       ],
       "registryDependencies": [
@@ -66,6 +71,7 @@
       "name": "avatar",
       "type": "registry:ui",
       "dependencies": [
+        "cn",
         "radix-ui"
       ],
       "registryDependencies": [
@@ -82,6 +88,7 @@
       "name": "badge",
       "type": "registry:ui",
       "dependencies": [
+        "cn",
         "radix-ui"
       ],
       "registryDependencies": [
@@ -98,6 +105,7 @@
       "name": "breadcrumb",
       "type": "registry:ui",
       "dependencies": [
+        "cn",
         "radix-ui"
       ],
       "registryDependencies": [
@@ -114,6 +122,7 @@
       "name": "button",
       "type": "registry:ui",
       "dependencies": [
+        "cn",
         "radix-ui"
       ],
       "registryDependencies": [
@@ -129,6 +138,9 @@
     {
       "name": "button-group",
       "type": "registry:ui",
+      "dependencies": [
+        "cn"
+      ],
       "registryDependencies": [
         "@crowdin/button",
         "@crowdin/separator",
@@ -145,6 +157,7 @@
       "name": "calendar",
       "type": "registry:ui",
       "dependencies": [
+        "cn",
         "react-day-picker@latest",
         "date-fns"
       ],
@@ -162,6 +175,9 @@
     {
       "name": "card",
       "type": "registry:ui",
+      "dependencies": [
+        "cn"
+      ],
       "registryDependencies": [
         "@crowdin/theme"
       ],
@@ -176,6 +192,7 @@
       "name": "carousel",
       "type": "registry:ui",
       "dependencies": [
+        "cn",
         "embla-carousel-react"
       ],
       "registryDependencies": [
@@ -193,6 +210,7 @@
       "name": "chart",
       "type": "registry:ui",
       "dependencies": [
+        "cn",
         "recharts@3.8.0",
         "lucide-react"
       ],
@@ -211,6 +229,7 @@
       "name": "checkbox",
       "type": "registry:ui",
       "dependencies": [
+        "cn",
         "radix-ui"
       ],
       "registryDependencies": [
@@ -243,6 +262,7 @@
       "name": "combobox",
       "type": "registry:ui",
       "dependencies": [
+        "cn",
         "@base-ui/react"
       ],
       "registryDependencies": [
@@ -261,6 +281,7 @@
       "name": "command",
       "type": "registry:ui",
       "dependencies": [
+        "cn",
         "cmdk"
       ],
       "registryDependencies": [
@@ -278,6 +299,7 @@
       "name": "context-menu",
       "type": "registry:ui",
       "dependencies": [
+        "cn",
         "radix-ui"
       ],
       "registryDependencies": [
@@ -294,6 +316,7 @@
       "name": "dialog",
       "type": "registry:ui",
       "dependencies": [
+        "cn",
         "radix-ui"
       ],
       "registryDependencies": [
@@ -323,6 +346,7 @@
       "name": "drawer",
       "type": "registry:ui",
       "dependencies": [
+        "cn",
         "vaul"
       ],
       "registryDependencies": [
@@ -339,6 +363,7 @@
       "name": "dropdown-menu",
       "type": "registry:ui",
       "dependencies": [
+        "cn",
         "radix-ui"
       ],
       "registryDependencies": [
@@ -354,6 +379,9 @@
     {
       "name": "empty",
       "type": "registry:ui",
+      "dependencies": [
+        "cn"
+      ],
       "registryDependencies": [
         "@crowdin/theme"
       ],
@@ -367,6 +395,9 @@
     {
       "name": "field",
       "type": "registry:ui",
+      "dependencies": [
+        "cn"
+      ],
       "registryDependencies": [
         "@crowdin/label",
         "@crowdin/separator",
@@ -383,6 +414,7 @@
       "name": "form",
       "type": "registry:ui",
       "dependencies": [
+        "cn",
         "radix-ui",
         "@hookform/resolvers",
         "zod",
@@ -404,6 +436,7 @@
       "name": "hover-card",
       "type": "registry:ui",
       "dependencies": [
+        "cn",
         "radix-ui"
       ],
       "registryDependencies": [
@@ -419,6 +452,9 @@
     {
       "name": "input",
       "type": "registry:ui",
+      "dependencies": [
+        "cn"
+      ],
       "registryDependencies": [
         "@crowdin/theme"
       ],
@@ -432,6 +468,9 @@
     {
       "name": "input-group",
       "type": "registry:ui",
+      "dependencies": [
+        "cn"
+      ],
       "registryDependencies": [
         "@crowdin/button",
         "@crowdin/input",
@@ -449,6 +488,7 @@
       "name": "input-otp",
       "type": "registry:ui",
       "dependencies": [
+        "cn",
         "input-otp"
       ],
       "registryDependencies": [
@@ -465,6 +505,7 @@
       "name": "item",
       "type": "registry:ui",
       "dependencies": [
+        "cn",
         "radix-ui"
       ],
       "registryDependencies": [
@@ -481,6 +522,9 @@
     {
       "name": "kbd",
       "type": "registry:ui",
+      "dependencies": [
+        "cn"
+      ],
       "registryDependencies": [
         "@crowdin/theme"
       ],
@@ -495,6 +539,7 @@
       "name": "label",
       "type": "registry:ui",
       "dependencies": [
+        "cn",
         "radix-ui"
       ],
       "registryDependencies": [
@@ -511,6 +556,7 @@
       "name": "menubar",
       "type": "registry:ui",
       "dependencies": [
+        "cn",
         "radix-ui"
       ],
       "registryDependencies": [
@@ -526,6 +572,9 @@
     {
       "name": "native-select",
       "type": "registry:ui",
+      "dependencies": [
+        "cn"
+      ],
       "registryDependencies": [
         "@crowdin/theme"
       ],
@@ -540,6 +589,7 @@
       "name": "navigation-menu",
       "type": "registry:ui",
       "dependencies": [
+        "cn",
         "radix-ui"
       ],
       "registryDependencies": [
@@ -555,6 +605,9 @@
     {
       "name": "pagination",
       "type": "registry:ui",
+      "dependencies": [
+        "cn"
+      ],
       "registryDependencies": [
         "@crowdin/button",
         "@crowdin/theme"
@@ -570,6 +623,7 @@
       "name": "popover",
       "type": "registry:ui",
       "dependencies": [
+        "cn",
         "radix-ui"
       ],
       "registryDependencies": [
@@ -586,6 +640,7 @@
       "name": "progress",
       "type": "registry:ui",
       "dependencies": [
+        "cn",
         "radix-ui"
       ],
       "registryDependencies": [
@@ -602,6 +657,7 @@
       "name": "radio-group",
       "type": "registry:ui",
       "dependencies": [
+        "cn",
         "radix-ui"
       ],
       "registryDependencies": [
@@ -618,6 +674,7 @@
       "name": "resizable",
       "type": "registry:ui",
       "dependencies": [
+        "cn",
         "react-resizable-panels@^4"
       ],
       "registryDependencies": [
@@ -634,6 +691,7 @@
       "name": "scroll-area",
       "type": "registry:ui",
       "dependencies": [
+        "cn",
         "radix-ui"
       ],
       "registryDependencies": [
@@ -650,6 +708,7 @@
       "name": "select",
       "type": "registry:ui",
       "dependencies": [
+        "cn",
         "radix-ui"
       ],
       "registryDependencies": [
@@ -666,6 +725,7 @@
       "name": "separator",
       "type": "registry:ui",
       "dependencies": [
+        "cn",
         "radix-ui"
       ],
       "registryDependencies": [
@@ -682,6 +742,7 @@
       "name": "sheet",
       "type": "registry:ui",
       "dependencies": [
+        "cn",
         "radix-ui"
       ],
       "registryDependencies": [
@@ -698,6 +759,7 @@
       "name": "sidebar",
       "type": "registry:ui",
       "dependencies": [
+        "cn",
         "radix-ui",
         "class-variance-authority",
         "lucide-react"
@@ -722,6 +784,9 @@
     {
       "name": "skeleton",
       "type": "registry:ui",
+      "dependencies": [
+        "cn"
+      ],
       "registryDependencies": [
         "@crowdin/theme"
       ],
@@ -736,6 +801,7 @@
       "name": "slider",
       "type": "registry:ui",
       "dependencies": [
+        "cn",
         "radix-ui"
       ],
       "registryDependencies": [
@@ -769,6 +835,7 @@
       "name": "spinner",
       "type": "registry:ui",
       "dependencies": [
+        "cn",
         "class-variance-authority"
       ],
       "registryDependencies": [
@@ -785,6 +852,7 @@
       "name": "switch",
       "type": "registry:ui",
       "dependencies": [
+        "cn",
         "radix-ui"
       ],
       "registryDependencies": [
@@ -800,6 +868,9 @@
     {
       "name": "table",
       "type": "registry:ui",
+      "dependencies": [
+        "cn"
+      ],
       "registryDependencies": [
         "@crowdin/theme"
       ],
@@ -814,6 +885,7 @@
       "name": "tabs",
       "type": "registry:ui",
       "dependencies": [
+        "cn",
         "radix-ui"
       ],
       "registryDependencies": [
@@ -829,6 +901,9 @@
     {
       "name": "textarea",
       "type": "registry:ui",
+      "dependencies": [
+        "cn"
+      ],
       "registryDependencies": [
         "@crowdin/theme"
       ],
@@ -843,6 +918,7 @@
       "name": "toggle",
       "type": "registry:ui",
       "dependencies": [
+        "cn",
         "radix-ui"
       ],
       "registryDependencies": [
@@ -859,6 +935,7 @@
       "name": "toggle-group",
       "type": "registry:ui",
       "dependencies": [
+        "cn",
         "radix-ui"
       ],
       "registryDependencies": [
@@ -876,6 +953,7 @@
       "name": "tooltip",
       "type": "registry:ui",
       "dependencies": [
+        "cn",
         "radix-ui"
       ],
       "registryDependencies": [
@@ -905,8 +983,7 @@
       "name": "utils",
       "type": "registry:lib",
       "dependencies": [
-        "clsx",
-        "tailwind-merge"
+        "cn"
       ],
       "registryDependencies": [
         "@crowdin/theme"
