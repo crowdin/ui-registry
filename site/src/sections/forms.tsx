@@ -73,6 +73,10 @@ export function Forms() {
           <Checkbox id="notify" defaultChecked />
           <Label htmlFor="notify">Notify members about new strings</Label>
         </div>
+        <div className="flex items-center gap-2">
+          <Checkbox id="all-projects" checked="indeterminate" />
+          <Label htmlFor="all-projects">All projects (some selected)</Label>
+        </div>
         <RadioGroup defaultValue="mt" className="gap-2">
           <div className="flex items-center gap-2">
             <RadioGroupItem value="mt" id="pretranslate-mt" />
